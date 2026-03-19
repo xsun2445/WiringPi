@@ -283,6 +283,11 @@ extern unsigned int  digitalReadByte2    (void) ;
 extern          void digitalWriteByte    (int value) ;
 extern          void digitalWriteByte2   (int value) ;
 
+/////////////////
+extern          void sendPulseToRadar    (int pins, int num_loop, unsigned int pd) ;
+extern          void sendPulseToRadar2   (int pins, int num_loop, unsigned int pd, unsigned int w) ;
+/////////////////
+
 // Interrupts
 //	(Also Pi hardware specific)
 

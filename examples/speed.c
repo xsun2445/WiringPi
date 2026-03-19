@@ -43,8 +43,9 @@ void speedTest (int pin, int maxCount)
   for (i = 0 ; i < PASSES ; ++i)
   {
     start = millis () ;
-    for (count = 0 ; count < maxCount ; ++count)
+    for (count = 0 ; count < maxCount ; ++count){
       digitalWrite (pin, 1) ;
+      digitalWrite (pin, 0) ;}
     end = millis () ;
     printf (" %6d", end - start) ;
     fflush (stdout) ;
@@ -90,12 +91,12 @@ int main (void)
   wiringPiSetupSys () ;
   speedTest (17, SLOW_COUNT) ;
 
-// character device ABI
+// // character device ABI
 
-  printf ("\ncharacter device ABI method: (%8d iterations)\n", SLOW_COUNT) ;
-  wiringPiSetupGpioDevice () ;
-  pinMode (17, OUTPUT) ;
-  speedTest (17, SLOW_COUNT) ;
+//   printf ("\ncharacter device ABI method: (%8d iterations)\n", SLOW_COUNT) ;
+//   wiringPiSetupGpioDevice () ;
+//   pinMode (17, OUTPUT) ;
+//   speedTest (17, SLOW_COUNT) ;
 
 
   return 0 ;

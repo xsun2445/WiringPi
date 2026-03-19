@@ -2043,6 +2043,10 @@ void digitalWrite (int pin, int value)
 {
   struct wiringPiNodeStruct *node = wiringPiNodes ;
 
+
+// //////////
+//   printf("%d", wiringPiMode);
+
   if ((pin & PI_GPIO_MASK) == 0)		// On-Board Pin
   {
     switch(wiringPiMode) {
@@ -2316,6 +2320,31 @@ unsigned int digitalReadByte2 (void)
 
   return data ;
 }
+
+////////////////////////////////////////////
+void sendPulseToRadar(int pins, int num_loop, unsigned int pd)
+{
+  for (int i=0; i<num_loop; i++)
+  {
+    digitalWriteByte2(pins);
+    delayMicroseconds(2);
+    digitalWriteByte2(0x00);
+    delayMicroseconds(pd);
+  }
+}
+
+void sendPulseToRadar2(int pins, int num_loop, unsigned int pd, unsigned int w)
+{
+  for (int i=0; i<num_loop; i++)
+  {
+    digitalWriteByte2(pins);
+    delayMicroseconds(w);
+    digitalWriteByte2(0x00);
+    delayMicroseconds(pd);
+  }
+}
+
+////////////////////////////////////////////
 
 
 /*
